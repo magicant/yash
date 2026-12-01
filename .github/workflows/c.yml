@@ -39,7 +39,7 @@ jobs:
         fi
     - name: Upload test logs
       if: always()
-      uses: actions/upload-artifact@v7.0.0
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: test-logs-ubuntu
         path: |
@@ -67,7 +67,7 @@ jobs:
         fi
     - name: Upload test logs
       if: always()
-      uses: actions/upload-artifact@v7.0.0
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: test-logs-macos
         path: tests/summary.log
