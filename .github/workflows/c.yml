@@ -119,4 +119,4 @@ jobs:
     needs: [check-on-ubuntu, check-on-macos, check-cross-compile, lockfile]
     if: ${{ always() }}
     steps:
-    - uses: Kesin11/actions-timeline@v3.2.1
+    - uses: Kesin11/actions-timeline@v4.0.0

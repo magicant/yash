@@ -7,11 +7,11 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.0'
         - 'cyberjunk/gha-ubuntu-cross@v5'
-        - 'kesin11/actions-timeline@v3.2.1'
+        - 'kesin11/actions-timeline@v4.0.0'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.2'
-        - 'kesin11/actions-timeline@v3.2.1'
+        - 'kesin11/actions-timeline@v4.0.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -33,8 +33,8 @@ dependencies:
         commit: 'sha1-1fc58d04a4d4374f921bdac573c3811c240f9c26'
         owner_id: 9919
         repo_id: 259445878
-    'kesin11/actions-timeline@v3.2.1':
-        ref: 'v3.2.1'
-        commit: 'sha1-460b1f8a750077029ad3589824d371b200e91dcf'
+    'kesin11/actions-timeline@v4.0.0':
+        ref: 'v4.0.0'
+        commit: 'sha1-d547cc51bd6e8016ac50219eeb29a9eb385a2546'
         owner_id: 1324862
         repo_id: 681708168
