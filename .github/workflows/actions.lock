@@ -10,7 +10,7 @@ workflows:
         - 'kesin11/actions-timeline@v3.2.1'
     '.github/workflows/codeql-analysis.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.2'
+        - 'github/codeql-action@v4.39.5'
         - 'kesin11/actions-timeline@v3.2.1'
 dependencies:
     'actions/checkout@v7.0.1':
@@ -28,9 +28,9 @@ dependencies:
         commit: 'sha1-e4dbbe43513699c9007d69f22dc429e8c1912b23'
         owner_id: 780159
         repo_id: 502246434
-    'github/codeql-action@v4.39.2':
-        ref: 'v4.39.2'
-        commit: 'sha1-1fc58d04a4d4374f921bdac573c3811c240f9c26'
+    'github/codeql-action@v4.39.5':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
     'kesin11/actions-timeline@v3.2.1':
