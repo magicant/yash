@@ -6,12 +6,12 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 2 of the License, or
  * (at your option) any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
 
@@ -54,12 +54,16 @@
 # define DUMMY_INIT(dummy_initial_value) = (dummy_initial_value)
 #endif
 
-#if defined(__has_builtin) && __has_builtin(__builtin_unreachable)
+#ifdef __has_builtin
+# if __has_builtin(__builtin_unreachable)
 # define UNREACHABLE() \
     do { \
         assert(!"unreachable code"); \
         __builtin_unreachable(); \
     } while (0)
+# else
+#  define UNREACHABLE() assert(!"unreachable code")
+# endif
 #else
 # define UNREACHABLE() assert(!"unreachable code")
 #endif
