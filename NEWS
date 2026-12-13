@@ -18,6 +18,8 @@
   - Updated the sample initialization script (yashrc):
     - When `$TERM_PROGRAM` is `vscode`, the script now sends the current
       working directory to the VS Code shell integration.
+  - Fixed a compilation error with compilers that do not support the
+    `__has_builtin` macro. This bug was introduced in 2.61.
 
 ## Yash 2.61 (2026-03-03)
 
