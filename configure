@@ -29,7 +29,7 @@ temptxt="./.temp.txt"
 dirs=". builtins doc doc/ja lineedit po tests"
 
 target="yash"
-version="2.61"
+version="2.62"
 copyright="Copyright (C) 2007-2026 magicant"
 
 # object files to be linked as `yash'

@@ -1,6 +1,6 @@
 # History of Yash
 
-## Yash 2.62 (Unreleased)
+## Yash 2.62 (2026-12-13)
 
   - In the `${parameter/pattern/replacement}` parameter expansion, an
     empty pattern is now matched and replaced like any other match.
