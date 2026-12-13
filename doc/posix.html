@@ -229,11 +229,85 @@ In <a href="interact.html#mailcheck">mail checking</a>, a notification message i
 </ul></div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="nonconformance">Known non-conformances</h2>
+<div class="sectionbody">
+<div class="paragraph"><p>Even in the POSIXly-correct mode, yash does not fully meet some requirements
+of POSIX:</p></div>
+<div class="ulist"><ul>
+<li>
+<p>
+POSIX disallows non-interactive shells to ignore or catch SIGTTIN,
+  SIGTTOU, and SIGTSTP by default.
+  Yash, however, ignores these signals if job control is enabled, even if
+  non-interactive.
+</p>
+</li>
+<li>
+<p>
+According to POSIX, the command <code>printf %c foo</code> should print the first
+  byte of the string <code>foo</code>.
+  The <a href="_printf.html">printf built-in</a> prints the first character of
+  <code>foo</code>, which may be more than one byte.
+</p>
+</li>
+<li>
+<p>
+The <a href="_return.html">return built-in</a>, if executed in a trap, can operate
+  only on a function, script, or loop that has been executed within the
+  trap.
+  This limitation is not strictly POSIX-compliant, but is needed for
+  consistent and predictable behavior of the shell.
+</p>
+</li>
+<li>
+<p>
+String operations in yash are written in terms of wide character strings.
+  This design choice was made before POSIX added requirements for the shell
+  to accept arbitrary bytes in some operations, and it is too late to fully
+  implement them.
+  As a result, most part of the shell cannot handle bytes that do not
+  represent valid characters.
+  In particular:
+</p>
+<div class="openblock">
+<div class="content">
+<div class="ulist"><ul>
+<li>
+<p>
+The value represented by a hexadecimal or octal digit escape in
+  <a href="syntax.html#dollar-single">dollar-single-quotes</a> is interpreted as a
+  wide character codepoint, but POSIX requires that the value be treated as a
+  raw byte.
+</p>
+</li>
+<li>
+<p>
+The <a href="_read.html">read built-in</a> fails on input containing such
+  non-character bytes, which POSIX requires to be accepted.
+</p>
+</li>
+<li>
+<p>
+Results of <a href="expand.html#glob">pathname expansion</a> are sorted only by
+  the collating sequence of the current locale.
+  If the collating sequence does not have a total ordering of characters,
+  the order of uncomparable results is unstable.
+  POSIX requires such results to be further ordered by byte-wise comparison,
+  which is impossible for wide characters.
+</p>
+</li>
+</ul></div>
+</div></div>
+</li>
+</ul></div>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
 Last updated
- 2025-05-13 22:19:01 JST
+ 2026-07-26 23:47:52 JST
 </div>
 </div>
 </body>

@@ -165,10 +165,58 @@
 </ul></div>
 </div>
 </div>
+<div class="sect1">
+<h2 id="nonconformance">既知の非適合</h2>
+<div class="sectionbody">
+<div class="paragraph"><p>POSIX 準拠モードを有効にしても、yash は POSIX の一部の要求を完全には満たしません:</p></div>
+<div class="ulist"><ul>
+<li>
+<p>
+POSIX は対話的でないシェルが SIGTTIN, SIGTTOU, SIGTSTP をデフォルトで無視・キャッチすることを禁じています。しかし yash はジョブ制御が有効な時は対話的でなくてもこれらのシグナルを無視します。
+</p>
+</li>
+<li>
+<p>
+POSIX によると、コマンド <code>printf %c foo</code> は文字列 <code>foo</code> の最初のバイトを出力することになっています。&#8203;<a href="_printf.html">Printf 組込みコマンド</a>は <code>foo</code> の最初の文字を出力するので、出力が複数バイトになることがあります。
+</p>
+</li>
+<li>
+<p>
+トラップの中で <a href="_return.html">return 組込みコマンド</a>を実行しても、トラップの外で実行されている関数やスクリプトを中断・続行させることはできません。この挙動は厳密には POSIX に従っていませんが、予測可能で一貫性のある動作を保つためにこのようになっています。
+</p>
+</li>
+<li>
+<p>
+Yash の文字列操作はワイド文字列を前提として書かれています。この設計は、シェルに任意のバイトを受け付けることを求める要件が POSIX に追加される前に行われたもので、今後この要件を完全に実装することは現実的ではありません。そのため、yash のほとんどの機能は有効な文字を表さないバイト列を透過的に扱うことができません。特に:
+</p>
+<div class="openblock">
+<div class="content">
+<div class="ulist"><ul>
+<li>
+<p>
+<a href="syntax.html#dollar-single">ドル一重引用符</a>内で十六進数または八進数のエスケープ記法で表される値は、ワイド文字のコードポイントとして解釈されます。この動作は、値を生のバイトとして扱うことを要求する POSIX には準拠していません。
+</p>
+</li>
+<li>
+<p>
+<a href="_read.html">Read 組込みコマンド</a>は、有効な文字でないバイトを含む入力を読み込めません。
+</p>
+</li>
+<li>
+<p>
+&#8203;<a href="expand.html#glob">パス名展開</a>の結果はその時のロケールでの辞書順でソートされます。ロケールの順序定義が全順序でない場合、比較不可能な結果同士の順序は不定です。POSIX ではこのような結果をバイト単位で再比較して順序付けることが求められていますが、ワイド文字列を前提とした yash の設計ではバイト単位での比較はできません。
+</p>
+</li>
+</ul></div>
+</div></div>
+</li>
+</ul></div>
+</div>
+</div>
 </div>
 <div id="footer">
 <div id="footer-text">
- 2025-05-13 22:19:01 JST
+ 2026-07-26 23:47:52 JST
  更新
 </div>
 </div>

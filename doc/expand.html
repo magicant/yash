@@ -517,6 +517,8 @@ If <var>word1</var> matches more than one part of the value, only the first part
 replaced.
 The shortest matching is replaced if more than one matching is possible for
 the same starting point in the value.
+An empty <var>word1</var> matches the empty string at the beginning of the value, so
+<code>$<var>{parameter</var>/""/<var>word2</var>}</code> prefixes <var>word2</var> to the value.
 </p>
 <div class="paragraph"><p>This modifier cannot be used in the <a href="posix.html">POSIXly-correct mode</a>.</p></div>
 </dd>
@@ -528,6 +530,8 @@ the same starting point in the value.
 This is similar to <code>/<var>word1</var>/<var>word2</var></code> above.
 The only difference is that <var>word1</var> matches only at the beginning of the
 value being expanded.
+An empty <var>word1</var> matches the empty string at the beginning of the value, so
+<code>$<var>{parameter</var>/#/<var>word2</var>}</code> prefixes <var>word2</var> to the value.
 </p>
 </dd>
 <dt class="hdlist1">
@@ -538,6 +542,8 @@ value being expanded.
 This is similar to <code>/<var>word1</var>/<var>word2</var></code> above.
 The only difference is that <var>word1</var> matches only at the end of the value
 being expanded.
+An empty <var>word1</var> matches the empty string at the end of the value, so
+<code>$<var>{parameter</var>/%/<var>word2</var>}</code> suffixes <var>word2</var> to the value.
 </p>
 </dd>
 <dt class="hdlist1">
@@ -548,6 +554,9 @@ being expanded.
 This is similar to <code>/<var>word1</var>/<var>word2</var></code> above.
 The only difference is that all matched parts are replaced if <var>word1</var>
 matches more than one part of the value.
+An empty <var>word1</var> matches the empty string at the beginning of the value,
+between each two adjacent characters, and at the end of the value, so all
+those empty matches are replaced with <var>word2</var>.
 </p>
 </dd>
 <dt class="hdlist1">
@@ -996,7 +1005,7 @@ including ones with a name starting with a period.
 <div id="footer">
 <div id="footer-text">
 Last updated
- 2025-04-06 22:59:31 JST
+ 2026-07-29 22:18:39 JST
 </div>
 </div>
 </body>

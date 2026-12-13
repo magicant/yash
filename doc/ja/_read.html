@@ -159,7 +159,7 @@
 <div class="paragraph"><p>行を正常に読み込んだ場合は終了ステータスは 0 です。
 入力の終わりに達した場合は 1 です。この場合はそれまでに読み込んだ文字列が変数に代入されます。
 変数が読み取り専用の場合は 2 です。
-標準入力が読み込めない場合は 3 です。
+標準入力が読み込めない場合や、入力に有効な文字を構成しないバイト列が含まれる場合は 3 です。
 コマンドライン引数に構文エラーがある場合は 4 です。</p></div>
 </div>
 </div>
@@ -169,13 +169,15 @@
 <div class="paragraph"><p>Read コマンドは&#8203;<a href="builtin.html#types">必須組込みコマンド</a>です。</p></div>
 <div class="paragraph"><p>POSIX では <code>-d</code> と <code>-r</code> オプションのみが規定されています。他のオプションは <a href="posix.html">POSIX 準拠モード</a>では使えません。
 終了ステータスは 0 と 1 だけが POSIX で固定されています。他のエラーの場合はシェルによって終了ステータスが異なります。</p></div>
+<div class="paragraph"><p>現在のロケールで有効な文字を構成しないバイト列が入力に含まれる場合、Read コマンドはエラーを報告して読み込みを中断します (終了ステータスは 3 です)。これは yash が内部的に入力を全てワイド文字に変換して扱っており、文字として表現できないバイトを保持できないためです。なお POSIX では Read コマンドが (文字として妥当でなくてもよい) 任意のバイト列を受け付けることを要求しているため、この点について yash は <a href="posix.html">POSIX 準拠モード</a>であっても POSIX に適合しません。</p></div>
+<div class="paragraph"><p>このようなバイトを含みうるデータを扱う場合は、変数や&#8203;<a href="expand.html#cmdsub">コマンド置換</a>で受け取るのではなく、&#8203;<a href="redir.html#pipe">パイプライン</a>や&#8203;<a href="redir.html">リダイレクション</a>で直接データを受け渡してください。</p></div>
 <div class="paragraph"><p><code>PS1</code> 変数をプロンプトとして表示する際、&#8203;<a href="params.html#sv-ps1r"><code>PS1R</code></a> および <a href="params.html#sv-ps1s"><code>PS1S</code></a> 変数も使用されます。 <code>PS2</code> についても同様です。</p></div>
 </div>
 </div>
 </div>
 <div id="footer">
 <div id="footer-text">
- 2025-03-08 11:50:23 JST
+ 2026-07-26 23:47:52 JST
  更新
 </div>
 </div>
