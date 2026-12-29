@@ -108,7 +108,7 @@ inputresult_T input_file(struct xwcsbuf_T *buf, void *inputinfo)
  * Returns:
  *   INPUT_OK    if at least one character was appended
  *   INPUT_EOF   if reached the end of file without reading any characters
- *   INPUT_ERROR if an error occurred before reading any characters */
+ *   INPUT_ERROR if an error occurred, in which case `buf' is left unchanged */
 inputresult_T read_input(
         xwcsbuf_T *buf, struct input_file_info_T *info, bool trap)
 {
@@ -124,7 +124,6 @@ inputresult_T read_input_delimited(
         return optimized_read_input(buf, info, trap, delimiter);
 
     size_t initlen = buf->length;
-    inputresult_T status = INPUT_EOF;
 
     for (;;) {
         if (info->bufpos >= info->bufmax) {
@@ -141,8 +140,7 @@ read_input:  /* if there's nothing in the buffer, read the next input */
                     //     controlled from the shell.
                     goto read_input;
                 case W_ERROR:
-                    status = INPUT_ERROR;
-                    goto end;
+                    goto reported_error;
             }
 
             ssize_t readcount = read(info->fd, info->buf, info->bufsize);
@@ -154,7 +152,7 @@ read_input:  /* if there's nothing in the buffer, read the next input */
 #endif
                     goto read_input;  /* try again */
                 default:
-                    goto error;
+                    goto unreported_error;
             } else if (readcount == 0) {
                 goto end;
             }
@@ -173,7 +171,7 @@ read_input:  /* if there's nothing in the buffer, read the next input */
             case 0:            /* read null character */
                 goto end;
             case (size_t) -1:  /* not a valid character */
-                goto error;
+                goto unreported_error;
             case (size_t) -2:  /* needs more input */
                 goto read_input;
             default:
@@ -185,14 +183,17 @@ read_input:  /* if there's nothing in the buffer, read the next input */
         }
     }
 
-error:
-    xerror(errno, Ngt("cannot read input"));
-    status = INPUT_ERROR;
 end:
-    if (initlen != buf->length)
-        return INPUT_OK;
-    else
-        return status;
+    return buf->length != initlen ? INPUT_OK : INPUT_EOF;
+
+unreported_error:
+    xerror(errno, Ngt("cannot read input"));
+reported_error:
+    /* Discard what has been read so far. If we returned it with INPUT_OK, the
+     * caller could not tell the truncated line from a complete one because the
+     * error might not be reported again in the next read. */
+    wb_truncate(buf, initlen);
+    return INPUT_ERROR;
 }
 
 /* Checks if the file descriptor is seekable. */
