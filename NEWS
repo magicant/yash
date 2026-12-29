@@ -1,5 +1,14 @@
 # History of Yash
 
+## Yash 2.63 (Unreleased)
+
+  - Fixed a bug where, if an error occurred in the middle of a line
+    while reading commands, the shell could execute the truncated line.
+  - Fixed a bug where the `read` built-in with the `-r` option assigned
+    a truncated line to the variables if an error occurred in the
+    middle of the line. The exit status is now 3 in this case, as
+    documented.
+
 ## Yash 2.62 (2026-12-13)
 
   - In the `${parameter/pattern/replacement}` parameter expansion, an

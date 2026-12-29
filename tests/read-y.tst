@@ -270,4 +270,19 @@ test_OE -e 0 'attached short option argument accepted (non-POSIX)'
 printf 'value:rest\n' | read -d: foo
 __IN__
 
+(
+# Skip if the current locale accepts the byte.
+if printf '\377\n' | "$TESTEE" -c 'read x' 2>/dev/null; then
+    skip="true"
+fi
+
+test_oE 'error in middle of line leaves variable unchanged'
+x=old
+printf 'a\377b\n' | { read -r x 2>/dev/null; echo $? "$x"; }
+__IN__
+3 old
+__OUT__
+
+)
+
 # vim: set ft=sh ts=8 sts=4 sw=4 et:
